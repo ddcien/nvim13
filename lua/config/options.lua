@@ -79,10 +79,14 @@ opt.virtualedit = "block" -- Allow cursor to move where there is no text in visu
 opt.winminwidth = 5       -- Minimum window width
 opt.wrap = false          -- Disable line wrap
 opt.textwidth = 80
+opt.sessionoptions="blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 
 opt.smoothscroll = true
 
 vim.g.c_syntax_for_h = 0
 
-vim.g.ai_provider = "copilot" --  or "neocodeium"
--- vim.g.ai_provider = "neocodeium"
+-- vim.g.ai_provider = "copilot" --  or "neocodeium"
+vim.g.ai_provider = "neocodeium"
+
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0

@@ -88,18 +88,24 @@ return {
         config = function()
             config_lsp_mappings()
             vim.lsp.enable({
-                'zuban',
-                -- 'basedpyright', 'ruff', -- 'python': pip3 install --user --upgrade basedpyright ruff
-                'bashls',               -- 'bash': npm i -g bash-language-server
-                'clangd',               -- 'c/c++': clangd
-                'marksman',             -- 'markdown'
-                'dts_lsp',              -- 'devicetree'
-                'lua_ls',               -- 'lua'
-                'neocmake',             -- 'cmake'
-                'rust_analyzer',        -- 'rust'
-                'vimls',                -- 'vim'
-                'verible',              -- 'verilog'
-                -- 'lookls',
+                -- 'basedpyright',
+                -- 'ty',   --
+                -- 'zuban',
+                'pyrefly',
+                'ruff',          -- 'python': pip3 install --user --upgrade basedpyright ruff
+                'bashls',        -- 'bash': npm i -g bash-language-server
+                'clangd',        -- 'c/c++': clangd
+                'marksman',      -- 'markdown'
+                'lua_ls',        -- 'lua'
+                'neocmake',      -- 'cmake'
+                'rust_analyzer', -- 'rust'
+                -- 'vimls',                -- 'vim'
+                -- 'verible',              -- 'verilog'
+                'lookls',
+                'yamlls', -- 'yaml'
+                'jsonls', -- 'json'
+                -- 'dts_lsp',       -- 'devicetree'
+                'ginko_ls',       -- 'devicetree'
             })
         end,
     },

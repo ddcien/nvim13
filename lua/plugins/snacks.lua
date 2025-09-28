@@ -7,58 +7,43 @@ return
         ---@type ibl.config
         opts = {},
     },
+
+    { -- 'nvim-tree/nvim-tree.lua',
+        'nvim-tree/nvim-tree.lua',
+        config = function()
+            require('nvim-tree').setup({
+                on_attach = function(bufnr)
+                    require('nvim-tree.api').config.mappings.default_on_attach(bufnr)
+                    vim.keymap.del('n', '<c-e>', { buffer = bufnr })
+                end
+            })
+            vim.keymap.set('n', '<c-e>', '<cmd>NvimTreeToggle<cr>', { noremap = true, silent = true })
+        end
+    },
+
+
     {
         "folke/snacks.nvim",
         lazy = false,
         priority = 1000,
         opts = {
+            dashboard = { enabled = false, },
             indent = { enabled = false },
-            explorer = { enabled = false },
+            -- explorer = { enabled = false },
+            scroll = { enabled = false },
+            statuscolumn = { enabled = false },
+
             input = { enabled = true },
             notifier = { enabled = true },
             scope = { enabled = true },
-            scroll = { enabled = false },
-            statuscolumn = { enabled = false },
             toggle = { enabled = true },
             quickfile = { enabled = true },
             words = { enabled = false },
             bigfile = { enabled = true },
             picker = { enabled = true, },
-
-	dashboard = {
-        preset = {
-          pick = function(cmd, opts)
-            return LazyVim.pick(cmd, opts)()
-          end,
-          header = [[
-          ██╗      █████╗ ███████╗██╗   ██╗██╗   ██╗██╗███╗   ███╗          Z
-          ██║     ██╔══██╗╚══███╔╝╚██╗ ██╔╝██║   ██║██║████╗ ████║      Z    
-          ██║     ███████║  ███╔╝  ╚████╔╝ ██║   ██║██║██╔████╔██║   z       
-          ██║     ██╔══██║ ███╔╝    ╚██╔╝  ╚██╗ ██╔╝██║██║╚██╔╝██║ z         
-          ███████╗██║  ██║███████╗   ██║    ╚████╔╝ ██║██║ ╚═╝ ██║           
-          ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝     ╚═══╝  ╚═╝╚═╝     ╚═╝           
-   ]],
-          -- stylua: ignore
-          ---@type snacks.dashboard.Item[]
-          keys = {
-            { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-            { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-            { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
-            { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
-            { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
-            { icon = " ", key = "s", desc = "Restore Session", section = "session" },
-            { icon = " ", key = "x", desc = "Lazy Extras", action = ":LazyExtras" },
-            { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
-            { icon = " ", key = "q", desc = "Quit", action = ":qa" },
-          },
-        },
-      },
-
-
         },
         keys = {
-            { "<c-p>", function() require("snacks").picker.files() end, desc = "Find Files" },
-            { "<c-e>", function() require("snacks").explorer.open() end, desc = "" },
+            { "<c-p>", function() require("snacks").picker.files() end,  desc = "Find Files" },
         },
     }
 }

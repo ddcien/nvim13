@@ -13,7 +13,8 @@ return { -- "saghen/blink.cmp",
             'moyiz/blink-emoji.nvim',
             "rafamadriz/friendly-snippets",
             "saghen/blink.compat",
-            "folke/lazydev.nvim"
+            "folke/lazydev.nvim",
+            "archie-judd/blink-cmp-words"
         },
         -- TODO(CIEN): WTF!!
         opts_extend = {
