@@ -1,8 +1,13 @@
 return {
+    -- { 'windwp/nvim-autopairs', event = 'InsertEnter', opts = {}, },
     {
-        'windwp/nvim-autopairs',
-        event = 'InsertEnter',
-        opts = {},
+        'saghen/blink.pairs',
+        version = '*', -- (recommended) only required with prebuilt binaries
+        -- download prebuilt binaries from github releases
+        dependencies = 'saghen/blink.download',
+        --- @module 'blink.pairs'
+        --- @type blink.pairs.Config
+        opts = {}
     },
     {
         "folke/ts-comments.nvim",
@@ -34,7 +39,6 @@ return {
         opts = {
             library = {
                 { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-                { path = "snacks.nvim",        words = { "Snacks" } },
             },
         },
     },

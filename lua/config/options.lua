@@ -42,7 +42,7 @@ opt.scrolloff = 4        -- Lines of context
 opt.sidescrolloff = 8    -- Columns of context
 opt.ruler = false        -- Disable the default ruler
 --
-opt.fileencodings = "utf-8,gbk"
+opt.fileencodings = "utf-8,GB18030"
 opt.foldcolumn = '0'
 opt.foldlevel = 99
 opt.foldlevelstart = 99
@@ -64,29 +64,26 @@ opt.fillchars = {
 opt.grepformat = "%f:%l:%c:%m"
 opt.grepprg = "rg --vimgrep"
 opt.jumpoptions = "view"
-opt.pumblend = 10      -- Popup blend
-opt.pumheight = 10     -- Maximum number of entries in a popup
+opt.pumblend = 10                 -- Popup blend
+opt.pumheight = 10                -- Maximum number of entries in a popup
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
-opt.shiftround = true  -- Round indent
+opt.shiftround = true             -- Round indent
 opt.shortmess:append({ W = true, I = true, c = true, C = true })
-opt.smartindent = true -- Insert indents automatically
-
-opt.spell = false
-opt.spelllang = { "en", "cjk" }
-opt.splitkeep = "screen"
-opt.undolevels = 10000
-opt.virtualedit = "block" -- Allow cursor to move where there is no text in visual block mode
-opt.winminwidth = 5       -- Minimum window width
-opt.wrap = false          -- Disable line wrap
-opt.textwidth = 80
-opt.sessionoptions="blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
-
-opt.smoothscroll = true
-
-vim.g.c_syntax_for_h = 0
-
--- vim.g.ai_provider = "copilot" --  or "neocodeium"
-vim.g.ai_provider = "neocodeium"
-
+opt.smartindent            = true -- Insert indents automatically
+opt.spell                  = false
+opt.spelllang              = { "en", "cjk" }
+opt.splitkeep              = "screen"
+opt.undolevels             = 10000
+opt.virtualedit            = "block" -- Allow cursor to move where there is no text in visual block mode
+opt.winminwidth            = 5       -- Minimum window width
+opt.wrap                   = false   -- Disable line wrap
+opt.sessionoptions         = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
+opt.smoothscroll           = true
+vim.g.c_syntax_for_h       = 0
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
+-- opt.textwidth              = 80
+
+-- vim.g.ai_provider = "copilot" --  or "neocodeium"
+vim.g.ai_provider          = "neocodeium"
+vim.g.fuzzy_picker         = "telescope" -- or "snacks"

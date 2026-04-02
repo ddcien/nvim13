@@ -83,7 +83,6 @@ return {
         dependencies = {
             'j-hui/fidget.nvim',
             'saghen/blink.cmp',
-            'folke/snacks.nvim'
         },
         config = function()
             config_lsp_mappings()
@@ -106,6 +105,7 @@ return {
                 'jsonls', -- 'json'
                 -- 'dts_lsp',       -- 'devicetree'
                 'ginko_ls',       -- 'devicetree'
+                'systemd_lsp'
             })
         end,
     },

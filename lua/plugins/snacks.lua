@@ -7,7 +7,6 @@ return
         ---@type ibl.config
         opts = {},
     },
-
     { -- 'nvim-tree/nvim-tree.lua',
         'nvim-tree/nvim-tree.lua',
         config = function()
@@ -20,30 +19,4 @@ return
             vim.keymap.set('n', '<c-e>', '<cmd>NvimTreeToggle<cr>', { noremap = true, silent = true })
         end
     },
-
-
-    {
-        "folke/snacks.nvim",
-        lazy = false,
-        priority = 1000,
-        opts = {
-            dashboard = { enabled = false, },
-            indent = { enabled = false },
-            -- explorer = { enabled = false },
-            scroll = { enabled = false },
-            statuscolumn = { enabled = false },
-
-            input = { enabled = true },
-            notifier = { enabled = true },
-            scope = { enabled = true },
-            toggle = { enabled = true },
-            quickfile = { enabled = true },
-            words = { enabled = false },
-            bigfile = { enabled = true },
-            picker = { enabled = true, },
-        },
-        keys = {
-            { "<c-p>", function() require("snacks").picker.files() end,  desc = "Find Files" },
-        },
-    }
 }

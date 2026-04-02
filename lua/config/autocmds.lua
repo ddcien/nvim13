@@ -145,16 +145,3 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
         vim.api.nvim_set_option_value("filetype", "ld", { buf = ev.buf })
     end
 })
-
-
-vim.api.nvim_create_user_command(
-    'Rg',
-    function(args)
-        if string.len(args.args) == 0 then
-            Snacks.picker.grep_word()
-        else
-            Snacks.picker.grep_word({ search = args.args })
-        end
-    end,
-    { nargs = '?' }
-)
