@@ -122,7 +122,6 @@ return {
             'neovim/nvim-lspconfig',
             'SmiteshP/nvim-navic',
             'MunifTanjim/nui.nvim',
-            'numToStr/Comment.nvim',
         },
         opts = { lsp = { auto_attach = true } }
     },

@@ -1,6 +1,5 @@
 return { -- misc
     { 'kevinhwang91/nvim-bqf', ft = { 'qf' } },
-    { 'numToStr/Comment.nvim', opts = {} },
     {
         'kylechui/nvim-surround',
         version = '*',

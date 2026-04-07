@@ -1,14 +1,5 @@
 return {
-    -- { 'windwp/nvim-autopairs', event = 'InsertEnter', opts = {}, },
-    {
-        'saghen/blink.pairs',
-        version = '*', -- (recommended) only required with prebuilt binaries
-        -- download prebuilt binaries from github releases
-        dependencies = 'saghen/blink.download',
-        --- @module 'blink.pairs'
-        --- @type blink.pairs.Config
-        opts = {}
-    },
+    { 'windwp/nvim-autopairs', event = 'InsertEnter', opts = {}, },
     {
         "folke/ts-comments.nvim",
         event = "VeryLazy",
