@@ -64,26 +64,76 @@ opt.fillchars = {
 opt.grepformat = "%f:%l:%c:%m"
 opt.grepprg = "rg --vimgrep"
 opt.jumpoptions = "view"
-opt.pumblend = 10                 -- Popup blend
-opt.pumheight = 10                -- Maximum number of entries in a popup
+opt.pumblend = 10         -- Popup blend
+opt.pumheight = 10        -- Maximum number of entries in a popup
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
-opt.shiftround = true             -- Round indent
+opt.shiftround = true     -- Round indent
 opt.shortmess:append({ W = true, I = true, c = true, C = true })
-opt.smartindent            = true -- Insert indents automatically
-opt.spell                  = false
-opt.spelllang              = { "en", "cjk" }
-opt.splitkeep              = "screen"
-opt.undolevels             = 10000
-opt.virtualedit            = "block" -- Allow cursor to move where there is no text in visual block mode
-opt.winminwidth            = 5       -- Minimum window width
-opt.wrap                   = false   -- Disable line wrap
-opt.sessionoptions         = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
-opt.smoothscroll           = true
+opt.smartindent    = true -- Insert indents automatically
+opt.spell          = false
+opt.spelllang      = { "en", "cjk" }
+opt.splitkeep      = "screen"
+opt.undolevels     = 10000
+opt.virtualedit    = "block" -- Allow cursor to move where there is no text in visual block mode
+opt.winminwidth    = 5       -- Minimum window width
+opt.wrap           = false   -- Disable line wrap
+opt.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
+opt.smoothscroll   = true
+-- opt.cmdheight      = 0
+
+require('vim._core.ui2').enable({
+    enable = true,
+    msg = {
+        targets = {
+            [''] = 'msg',
+            empty = 'cmd',
+            bufwrite = 'msg',
+            confirm = 'cmd',
+            emsg = 'pager',
+            echo = 'msg',
+            echomsg = 'msg',
+            echoerr = 'pager',
+            completion = 'cmd',
+            list_cmd = 'pager',
+            lua_error = 'pager',
+            lua_print = 'msg',
+            progress = 'pager',
+            rpc_error = 'pager',
+            quickfix = 'msg',
+            search_cmd = 'cmd',
+            search_count = 'cmd',
+            shell_cmd = 'pager',
+            shell_err = 'pager',
+            shell_out = 'pager',
+            shell_ret = 'msg',
+            undo = 'msg',
+            verbose = 'pager',
+            wildlist = 'cmd',
+            wmsg = 'msg',
+            typed_cmd = 'cmd',
+        },
+        cmd = {
+            height = 0.5,
+        },
+        dialog = {
+            height = 0.5,
+        },
+        msg = {
+            height = 0.3,
+            timeout = 1000,
+        },
+        pager = {
+            height = 0.5,
+        },
+    },
+})
+
+
 vim.g.c_syntax_for_h       = 0
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 -- opt.textwidth              = 80
 
--- vim.g.ai_provider = "copilot" --  or "neocodeium"
-vim.g.ai_provider          = "neocodeium"
+vim.g.ai_provider          = "copilot"   --  or "neocodeium"
+-- vim.g.ai_provider          = "neocodeium"
 vim.g.fuzzy_picker         = "telescope" -- or "snacks"

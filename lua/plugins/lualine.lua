@@ -45,6 +45,22 @@ end
 
 local ai_status = ai_provider == "copilot" and { "copilot", show_colors = true } or neocodeium_status
 
+-- LSP status function with lightning symbol
+local function lsp_status()
+    local clients = vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })
+    if next(clients) == nil then
+        return ""
+    end
+    local msg = "LSP:"
+    for _, client in ipairs(clients) do
+        if #msg > 1 then
+            msg = msg .. " "
+        end
+        msg = msg .. client.name
+    end
+    return msg
+end
+
 return { -- status line
     'nvim-lualine/lualine.nvim',
     dependencies = get_dependencies(),
@@ -62,6 +78,7 @@ return { -- status line
             },
             lualine_x = {
                 'encoding', 'fileformat', 'filetype',
+                lsp_status,
                 ai_status,
             },
             lualine_y = { 'progress' },
@@ -79,4 +96,3 @@ return { -- status line
         }
     }
 }
-

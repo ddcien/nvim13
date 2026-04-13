@@ -13,7 +13,6 @@ return {
                 'nvim-telescope/telescope-fzf-native.nvim',
                 build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release'
             },
-            -- 'nvim-treesitter/nvim-treesitter',
             'nvim-tree/nvim-web-devicons',
             'nvim-telescope/telescope-ui-select.nvim',
             'nvim-telescope/telescope-file-browser.nvim',

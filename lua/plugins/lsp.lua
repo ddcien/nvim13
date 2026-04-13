@@ -30,15 +30,6 @@ local function lsp_inlay_hint_enable(client, bufnr)
     })
 end
 
-local function lsp_document_link(client, bufnr)
-    if not client:supports_method(ms.textDocument_documentLink, bufnr) then
-        return
-    end
-    require('lsp_doclink').enable(true, {
-        bufnr = bufnr,
-        client_id = client.id
-    })
-end
 
 local function lsp_document_highlight(client, bufnr)
     if not client:supports_method(ms.textDocument_documentHighlight, bufnr) then
@@ -81,8 +72,8 @@ return {
     {
         'neovim/nvim-lspconfig',
         dependencies = {
-            'j-hui/fidget.nvim',
-            'saghen/blink.cmp',
+            -- 'j-hui/fidget.nvim',
+            -- 'saghen/blink.cmp',
         },
         config = function()
             config_lsp_mappings()
@@ -94,17 +85,18 @@ return {
                 'ruff',          -- 'python': pip3 install --user --upgrade basedpyright ruff
                 'bashls',        -- 'bash': npm i -g bash-language-server
                 'clangd',        -- 'c/c++': clangd
-                'marksman',      -- 'markdown'
+                -- 'marksman',      -- 'markdown'
+                'markdown_oxide',
                 'lua_ls',        -- 'lua'
                 'neocmake',      -- 'cmake'
                 'rust_analyzer', -- 'rust'
                 -- 'vimls',                -- 'vim'
                 -- 'verible',              -- 'verilog'
                 'lookls',
-                'yamlls', -- 'yaml'
-                'jsonls', -- 'json'
+                'yamlls',   -- 'yaml'
+                'jsonls',   -- 'json'
                 -- 'dts_lsp',       -- 'devicetree'
-                'ginko_ls',       -- 'devicetree'
+                'ginko_ls', -- 'devicetree'
                 'systemd_lsp'
             })
         end,

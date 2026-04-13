@@ -80,9 +80,35 @@ do
     vim.keymap.del('n', '<C-W><C-D>')
 
 
-    vim.keymap.set('n', '<C-J>', function() vim.diagnostic.jump({ count = vim.v.count1, float = true }) end,
+    vim.keymap.set('n', '<C-J>', function()
+            vim.diagnostic.jump({
+                count = vim.v.count1,
+                on_jump = function(diag, bufnr)
+                    vim.diagnostic.open_float({
+                        bufnr = bufnr,
+                        scope = 'cursor',
+                        source = true,
+                        focus = false,
+                    })
+                end,
+                -- float = true
+            })
+        end,
         { desc = 'Jump to the next diagnostic in the current buffer' })
-    vim.keymap.set('n', '<C-K>', function() vim.diagnostic.jump({ count = -vim.v.count1, float = true }) end,
+
+    vim.keymap.set('n', '<C-K>', function()
+            vim.diagnostic.jump({
+                count = -vim.v.count1,
+                on_jump = function(diag, bufnr)
+                    vim.diagnostic.open_float({
+                        bufnr = bufnr,
+                        scope = 'cursor',
+                        source = true,
+                        focus = false,
+                    })
+                end,
+            })
+        end,
         { desc = 'Jump to the previous diagnostic in the current buffer' })
 
     vim.diagnostic.config({
